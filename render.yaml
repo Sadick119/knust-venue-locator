@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: knust-venue-locator
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SMS_PROVIDER
+        value: simulator
+      - key: KNUST_DATA_DIR
+        value: /app/data
+      # Optional: To send real SMS in Ghana, set SMS_PROVIDER to arkesel or hubtel
+      # and add ARKESEL_API_KEY (or HUBTEL_CLIENT_ID + HUBTEL_CLIENT_SECRET) in Render Environment.
